@@ -1,0 +1,32 @@
+{
+  "name": "anima-studio-ai",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Animation Studio AI: estudio audiovisual, diagnóstico de render y motor gráfico WebGL compatible",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "remotion studio src/index.ts --props=data/render-props.json --gl=angle",
+    "render": "remotion render src/index.ts AnimaEducativo out/anima-studio.mp4 --props=data/render-props.json --gl=angle",
+    "still": "remotion still src/index.ts AnimaEducativo out/preview.png --props=data/render-props.json --gl=angle",
+    "check": "node --check server.mjs && node --check public/app.js",
+    "typecheck": "tsc --noEmit",
+    "render:software": "remotion render src/index.ts AnimaEducativo out/anima-studio-software.mp4 --props=data/render-props.json --gl=swangle --concurrency=2",
+    "render:ci": "remotion render src/index.ts AnimaEducativo out/ci-smoke-test.mp4 --gl=swangle --concurrency=2"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "@react-three/fiber": "9.1.2",
+    "remotion": "4.0.548",
+    "three": "0.180.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/renderer": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "@types/three": "0.180.0",
+    "typescript": "5.9.2"
+  }
+}

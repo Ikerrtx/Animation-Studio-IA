@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Animation Studio AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>ANIMATION</strong><small>STUDIO AI</small></div>
+      </div>
+      <button class="nav-item active" type="button"><span class="nav-icon">▣</span> Editor</button>
+      <button class="nav-item" type="button" id="projectsNav"><span class="nav-icon">▤</span> Mis proyectos</button>
+      <div class="sidebar-separator"></div>
+      <div class="side-label">PROYECTO ACTUAL</div>
+      <div class="project-card">
+        <div class="project-thumb"><span>▶</span></div>
+        <div class="project-card-info"><strong id="sidebarProjectName">Mi primer proyecto</strong><small>Guardado en este equipo</small></div>
+        <span class="save-dot" title="Guardado"></span>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="status-led"></span><div><strong>Almacenamiento local</strong><small>Los archivos permanecen en tu PC</small></div></div>
+        <div class="sidebar-version">ANIMA STUDIO AI <span>0.5 · STUDIO BETA</span></div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Proyectos</span><b>/</b><strong id="topProjectName">Mi primer proyecto</strong></div>
+        <div class="top-actions">
+          <div class="connection-pill" id="aiStatus"><span class="status-led"></span><span>Comprobando IA…</span></div>
+          <button class="button button-quiet diagnostics-trigger" id="diagnosticsButton" type="button">⌁ Diagnóstico</button>
+          <button class="button button-quiet" id="saveButton" type="button">Guardar cambios</button>
+          <a class="button button-quiet" id="downloadButton" href="/media/preview.mp4" download="anima-studio.mp4" hidden>↓ Descargar MP4</a>
+          <button class="button button-primary" id="renderButton" type="button"><span>▶</span> Generar video</button>
+        </div>
+      </header>
+
+      <section class="editor-layout">
+        <div class="preview-column">
+          <div class="section-heading">
+            <div><div class="eyebrow">ESPACIO DE TRABAJO</div><h1>Editor de video</h1></div>
+            <div class="preview-meta"><span class="live-dot"></span> VISTA PREVIA</div>
+          </div>
+
+          <section class="render-progress-panel" id="renderProgressPanel" aria-live="polite" hidden>
+            <div class="render-progress-heading">
+              <div class="render-progress-copy">
+                <strong id="renderProgressTitle">Preparando el proyecto</strong>
+                <small id="renderProgressDetail">Organizando escenas y recursos</small>
+              </div>
+              <strong class="render-progress-percent" id="renderProgressPercent">0%</strong>
+            </div>
+            <div class="render-progress-track" id="renderProgressBar" role="progressbar" aria-label="Progreso de generación del video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="render-progress-fill" id="renderProgressFill"></div>
+            </div>
+            <div class="render-progress-meta" id="renderProgressMeta">El progreso se actualizará conforme se procesen los fotogramas.</div>
+            <details class="render-debug" id="renderErrorDetails" hidden>
+              <summary>Ver detalles técnicos del error</summary>
+              <pre id="renderErrorTechnical"></pre>
+            </details>
+          </section>
+
+          <div class="preview-stage">
+            <div class="preview-device">
+              <div class="preview-screen" id="previewScreen">
+                <div class="preview-placeholder" id="previewPlaceholder">
+                  <div class="placeholder-icon">▶</div>
+                  <strong>Tu video aparecerá aquí</strong>
+                  <p>Genera la primera vista previa para comenzar.</p>
+                </div>
+                <video id="previewVideo" controls playsinline preload="metadata" hidden></video>
+              </div>
+            </div>
+            <div class="preview-caption"><span>1080 × 1920</span><i></i><span>Vertical · 9:16</span><i></i><span>30 FPS</span></div>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-heading"><div><strong>Storyboard y escenas</strong><small>Plan visual del Director IA</small></div><div class="timeline-tools"><span class="duration" id="durationLabel">00:15</span><button class="button button-quiet button-small" id="versionsButton" type="button">↶ Versiones</button></div></div>
+            <div class="scene-track" id="sceneTrack">
+              <div class="scene-block"><span>01</span><strong>Admisión</strong><small>3.75 s</small></div>
+              <div class="scene-block"><span>02</span><strong>Compresión</strong><small>3.75 s</small></div>
+              <div class="scene-block"><span>03</span><strong>Combustión</strong><small>3.75 s</small></div>
+              <div class="scene-block"><span>04</span><strong>Escape</strong><small>3.75 s</small></div>
+            </div>
+            <div class="timeline-foot"><span>● Plan de producción</span><span id="storyboardStatus">La planificación no genera metraje nuevo todavía.</span></div>
+          </div>
+
+          <div class="director-card">
+            <div class="director-card-heading"><div><span class="eyebrow">PREPRODUCCIÓN INTELIGENTE</span><strong>Director IA</strong><small>Convierte una idea en un guion gráfico de cuatro escenas.</small></div><span class="director-mark">✦</span></div>
+            <label class="field director-prompt"><span>¿Qué video quieres producir?</span><textarea id="directorPrompt" rows="2" maxlength="1000" placeholder="Ej. Un tráiler cinematográfico sobre una ciudad futurista…"></textarea></label>
+            <div class="director-actions"><span id="directorMessage">Genera una propuesta inicial y revísala antes de producir.</span><button class="button button-primary" id="directorButton" type="button">✦ Crear storyboard</button></div>
+            <div class="storyboard-list" id="storyboardList"><div class="storyboard-empty">Todavía no hay un storyboard. Escribe una idea para comenzar.</div></div>
+          </div>
+
+          <div class="edit-card">
+            <div class="edit-card-heading"><div><strong>Configuración rápida</strong><small>También puedes pedir estos cambios en el chat.</small></div><span class="edit-icon">⌘</span></div>
+            <div class="form-grid">
+              <label class="field field-wide"><span>Título del video</span><input id="titleInput" maxlength="90" type="text" /></label>
+              <label class="field field-wide"><span>Subtítulo</span><input id="subtitleInput" maxlength="150" type="text" /></label>
+              <label class="field"><span>Estilo visual</span><select id="styleInput"><option value="mixto">Mixto</option><option value="realista">Realista</option><option value="estilizado">Estilizado</option></select></label>
+              <label class="field"><span>Color de acento</span><div class="color-input-wrap"><input id="accentInput" type="color" /><span id="accentValue">#65D9FF</span></div></label>
+            </div>
+            <div class="edit-actions"><span id="editMessage">Los cambios se guardan en este equipo.</span><button class="button button-secondary" id="applyButton" type="button">Aplicar cambios</button></div>
+          </div>
+        </div>
+
+        <aside class="assistant-column">
+          <div class="assistant-header">
+            <div class="assistant-avatar">✦</div>
+            <div class="assistant-title"><strong>Asistente creativo</strong><small><span class="online-dot"></span> Listo para editar</small></div>
+            <button class="icon-button" id="clearChatButton" title="Limpiar conversación" type="button">↻</button>
+          </div>
+          <div class="assistant-intro"><span class="sparkle">✦</span><h2>¿Qué quieres cambiar?</h2><p>Descríbeme el resultado que buscas. Puedo modificar el proyecto y actualizar la vista previa.</p></div>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" type="button" data-prompt="Hazlo con un estilo más realista">◈ <span>Hazlo más realista</span><b>↗</b></button>
+            <button class="suggestion" type="button" data-prompt="Cambia el título a ¿Cómo se mueve un motor?">✎ <span>Cambiar el título</span><b>↗</b></button>
+            <button class="suggestion" type="button" data-prompt="Usa un color de acento naranja y cálido">◉ <span>Probar colores cálidos</span><b>↗</b></button>
+          </div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+          <div class="chat-composer-wrap">
+            <form id="chatForm" class="chat-composer">
+              <textarea id="chatInput" rows="2" maxlength="1600" placeholder="Escribe qué quieres modificar…" aria-label="Instrucción para el asistente"></textarea>
+              <div class="composer-bottom"><span><kbd>Enter</kbd> para enviar · <kbd>Shift + Enter</kbd> nueva línea</span><button class="send-button" type="submit" id="sendButton" aria-label="Enviar mensaje">↑</button></div>
+            </form>
+            <div class="privacy-note"><span>♢</span> Tu clave de IA se mantiene en el servidor local.</div>
+          </div>
+        </aside>
+      </section>
+      <footer class="app-footer"><span>ANIMATION STUDIO AI <b>·</b> Estudio de producción audiovisual</span><span id="renderStatus">Listo</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="diagnosticsModal" hidden>
+    <section class="versions-modal diagnostics-modal" role="dialog" aria-modal="true" aria-labelledby="diagnosticsTitle">
+      <div class="versions-heading">
+        <div><span class="eyebrow">ESTADO DEL SISTEMA</span><h2 id="diagnosticsTitle">Diagnóstico de Animation Studio AI</h2><p>Comprueba las dependencias y el motor gráfico que utiliza Remotion.</p></div>
+        <button class="icon-button" id="closeDiagnosticsButton" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <pre class="diagnostics-output" id="diagnosticsOutput">Comprobando sistema…</pre>
+      <div class="diagnostics-actions">
+        <span id="diagnosticsHint">No se envían claves ni archivos a servicios externos.</span>
+        <button class="button button-secondary" id="refreshDiagnosticsButton" type="button">Volver a comprobar</button>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="versionsModal" hidden>
+    <section class="versions-modal" role="dialog" aria-modal="true" aria-labelledby="versionsTitle">
+      <div class="versions-heading"><div><span class="eyebrow">HISTORIAL DEL PROYECTO</span><h2 id="versionsTitle">Versiones guardadas</h2><p>Restaura una versión anterior sin perder la actual.</p></div><button class="icon-button" id="closeVersionsButton" type="button" aria-label="Cerrar">×</button></div>
+      <div class="versions-list" id="versionsList"><div class="storyboard-empty">Cargando versiones…</div></div>
+    </section>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
